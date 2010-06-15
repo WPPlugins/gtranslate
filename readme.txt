@@ -2,10 +2,10 @@
 Contributors: edo888
 Author: Edvard Ananyan
 Donate link: http://edo.webmaster.am/gtranslate
-Tags: translate, translation, automatic translator, google translate, ajax translator, jquery translator
+Tags: widget, plugin, sidebar, google, translate, translation, automatic translator, google translate, ajax translator, jquery translator
 Requires at least: 2.3
 Tested up to: 2.9
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 
 Get translations with a single click between 58 languages (more than 98% of internet users) on your website!
 
@@ -54,3 +54,6 @@ It's a Google translation, hence Google quality.
 
 = 1.0.3 =
 * Stable version released
+
+= 1.0.4 =
+* Minor changes
