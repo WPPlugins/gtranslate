@@ -3,7 +3,7 @@
 Plugin Name: GTranslate
 Plugin URI: http://edo.webmaster.am/gtranslate
 Description: Get translations with a single click between 58 languages (more than 98% of internet users) on your website!
-Version: 1.0.4
+Version: 1.0.5
 Author: Edvard Ananyan
 Author URI: http://edo.webmaster.am
 
@@ -201,8 +201,8 @@ function RefreshDoWidgetCode() {
             widget_code += "function doGTranslate(lang_pair) {if(lang_pair.value)lang_pair=lang_pair.value;if(location.hostname!='translate.googleusercontent.com' && lang_pair=='"+default_language+"|"+default_language+"')return;else if(location.hostname=='translate.googleusercontent.com' && lang_pair=='"+default_language+"|"+default_language+"')location.href=unescape(gfg('u'));else if(location.hostname!='translate.googleusercontent.com' && lang_pair!='"+default_language+"|"+default_language+"')location.href='http://translate.google.com/translate?client=tmpg&hl=en&langpair='+lang_pair+'&u='+escape(location.href);else location.href='http://translate.google.com/translate?client=tmpg&hl=en&langpair='+lang_pair+'&u='+unescape(gfg('u'));}"+new_line;
             widget_code += 'function gfg(name) {name=name.replace(/[\[]/,"\\\[").replace(/[\]]/,"\\\]");var regexS="[\\?&]"+name+"=([^&#]*)";var regex=new RegExp(regexS);var results=regex.exec(location.href);if(results==null)return "";return results[1];}'+new_line;
         } else if(translation_method == 'on_fly') {
-            widget_code += "if(jQuery.cookie('glang') && jQuery.cookie('glang') != '"+default_language+"') jQuery(function(\$){\$('body').translate('"+default_language+"', \$.cookie('glang'), {toggle:true});});"+new_line;
-            widget_code += "function doGTranslate(lang_pair) {if(lang_pair.value)lang_pair=lang_pair.value;var lang=lang_pair.split('|')[1];if(lang=='pt')lang='pt-PT';jQuery.cookie('glang', lang);jQuery(function(\$){\$('body').translate('"+default_language+"', lang, {toggle:true});});}"+new_line;
+            widget_code += "if(jQuery.cookie('glang') && jQuery.cookie('glang') != '"+default_language+"') jQuery(function(\$){\$('body').translate('"+default_language+"', \$.cookie('glang'), {toggle:true, not:'.notranslate'});});"+new_line;
+            widget_code += "function doGTranslate(lang_pair) {if(lang_pair.value)lang_pair=lang_pair.value;var lang=lang_pair.split('|')[1];if(lang=='pt')lang='pt-PT';jQuery.cookie('glang', lang);jQuery(function(\$){\$('body').translate('"+default_language+"', lang, {toggle:true, not:'.notranslate'});});}"+new_line;
         }
 
         widget_code += '//]]>'+new_line;
@@ -534,14 +534,14 @@ EOT;
     }
 
     function load_defaults(& $data) {
-        $data['pro_version'] = '';
-        $data['new_window'] = '';
-        $data['load_jquery'] = '1';
-        $data['add_new_line'] = '1';
-        $data['show_dropdown'] = '1';
-        $data['show_flags'] = '1';
-        $data['default_language'] = 'en';
-        $data['translation_method'] = 'on_fly';
-        $data['flag_size'] = '16';
+        $data['pro_version'] = isset($data['pro_version']) ? $data['pro_version'] : '';
+        $data['new_window'] = isset($data['new_window']) ? $data['new_window'] : '';
+        $data['load_jquery'] = isset($data['load_jquery']) ? $data['load_jquery'] : '1';
+        $data['add_new_line'] = isset($data['add_new_line']) ? $data['add_new_line'] : '1';
+        $data['show_dropdown'] = isset($data['show_dropdown']) ? $data['show_dropdown'] : '1';
+        $data['show_flags'] = isset($data['show_flags']) ? $data['show_flags'] : '1';
+        $data['default_language'] = isset($data['default_language']) ? $data['default_language'] : 'en';
+        $data['translation_method'] = isset($data['translation_method']) ? $data['translation_method'] : 'on_fly';
+        $data['flag_size'] = isset($data['flag_size']) ? $data['flag_size'] : '16';
     }
 }
