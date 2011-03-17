@@ -3,7 +3,7 @@
 Plugin Name: GTranslate
 Plugin URI: http://edo.webmaster.am/gtranslate
 Description: Get translations with a single click between 58 languages (more than 98% of internet users) on your website!
-Version: 1.0.12
+Version: 1.0.13
 Author: Edvard Ananyan
 Author URI: http://edo.webmaster.am
 
@@ -30,13 +30,14 @@ add_action('widgets_init', array('GTranslate', 'register'));
 register_activation_hook(__FILE__, array('GTranslate', 'activate'));
 register_deactivation_hook(__FILE__, array('GTranslate', 'deactivate'));
 add_action('admin_menu', array('GTranslate', 'admin_menu'));
+add_action('init', array('GTranslate', 'enqueue_scripts'));
 
 class GTranslate extends WP_Widget {
     function activate() {
         $data = array(
             'gtranslate_title' => 'Translate',
         );
-        self::load_defaults(& $data);
+        GTranslate::load_defaults(& $data);
 
         add_option('GTranslate', $data);
     }
@@ -57,9 +58,22 @@ class GTranslate extends WP_Widget {
         }
     }
 
+    function enqueue_scripts() {
+        $data = get_option('GTranslate');
+        GTranslate::load_defaults(& $data);
+        $wp_plugin_url = trailingslashit( get_bloginfo('wpurl') ).PLUGINDIR.'/'. dirname( plugin_basename(__FILE__) );
+
+        if($data['translation_method'] == 'on_fly' and $data['load_jquery'] and !is_admin()) {
+            wp_enqueue_script('jquery');
+            wp_enqueue_script('jquery-translate', $wp_plugin_url.'/jquery-translate.js', array('jquery'));
+        }
+
+        wp_enqueue_style('gtranslate-style', $wp_plugin_url.'/gtranslate-style'.$data['flag_size'].'.css');
+    }
+
     function widget($args) {
         $data = get_option('GTranslate');
-        self::load_defaults(& $data);
+        GTranslate::load_defaults(& $data);
 
         echo $args['before_widget'];
         echo $args['before_title'] . '<a href="http://www.asiatranslate.net/website-translation.html" rel="follow" target="_blank">' . $data['gtranslate_title'] . '</a>' . $args['after_title'];
@@ -82,12 +96,13 @@ class GTranslate extends WP_Widget {
     function options() {
         ?>
         <div class="wrap">
+        <div id="icon-options-general" class="icon32"><br/></div>
         <h2>GTranslate</h2>
         <?php
         if($_POST['save'])
-            self::control_options();
+            GTranslate::control_options();
         $data = get_option('GTranslate');
-        self::load_defaults(& $data);
+        GTranslate::load_defaults(& $data);
 
         $site_url = get_option('siteurl');
 
@@ -144,16 +159,6 @@ function RefreshDoWidgetCode() {
                     widget_preview += '<a href="javascript:doGTranslate(\''+default_language+'|'+lang+'\')" title="'+lang_name+'" class="gflag" style="background-position:-'+flag_x+'px -'+flag_y+'px;"><img src="{$site_url}/wp-content/plugins/gtranslate/blank.png" height="'+flag_size+'" width="'+flag_size+'" alt="'+lang_name+'" /></a>';
                 }
             });
-
-            // Adding stylesheet
-            widget_preview += new_line+new_line;
-            widget_preview += '<style type="text/css">'+new_line;
-            widget_preview += '<!--'+new_line;
-            widget_preview += "a.gflag {font-size:"+flag_size+"px;padding:1px 0;background-repeat:no-repeat;background-image:url('{$site_url}/wp-content/plugins/gtranslate/"+flag_size+".png');}"+new_line;
-            widget_preview += "a.gflag img {border:0;}"+new_line;
-            widget_preview += "a.gflag:hover {background-image:url('{$site_url}/wp-content/plugins/gtranslate/"+flag_size+"a.png');}"+new_line;
-            widget_preview += '-->'+new_line;
-            widget_preview += '</style>'+new_line+new_line;
         }
 
         // Adding dropdown
@@ -176,13 +181,6 @@ function RefreshDoWidgetCode() {
 
         // Adding javascript
         widget_code += new_line+new_line;
-        if(translation_method == 'on_fly') {
-            if(jQuery('#load_jquery:checked').length) {
-                widget_code += '<script type="text/javascript" src="{$site_url}/wp-content/plugins/gtranslate/jquery.js"><\/script>'+new_line;
-            }
-            widget_code += '<script type="text/javascript" src="{$site_url}/wp-content/plugins/gtranslate/jquery-translate.js"><\/script>'+new_line;
-        }
-
         widget_code += '<script type="text/javascript">'+new_line;
         widget_code += '//<![CDATA['+new_line;
         if(pro_version && translation_method == 'redirect' && new_window) {
@@ -262,7 +260,7 @@ EOT;
 ?>
         <form id="gtranslate" name="form1" method="post" action="<?php echo get_option('siteurl') . '/wp-admin/options-general.php?page=gtranslate_options' ?>">
         <p>Use the configuration form below to customize the GTranslate widget.</p>
-        <p>If you would like to have SEF URLs (<?php echo $site_url; ?><b>/es/</b>, <?php echo $site_url; ?><b>/fr/</b>, <?php echo $site_url; ?><b>/it/</b>, etc.) for translated languages or you want your translated pages to be indexed in search engines you may consider <a href="http://edo.webmaster.am/gtranslate" target="_blank">GTranslate Pro</a> version.</p>
+        <p>If you would like to edit translations manually and have SEF URLs (<?php echo $site_url; ?><b>/es/</b>, <?php echo $site_url; ?><b>/fr/</b>, <?php echo $site_url; ?><b>/it/</b>, etc.) for translated languages or you want your translated pages to be indexed in search engines you may consider <a href="http://edo.webmaster.am/gtranslate" target="_blank">GTranslate Pro</a> version.</p>
         <div style="float:left;width:270px;">
             <h4>Widget options</h4>
             <table style="font-size:11px;">
@@ -517,6 +515,7 @@ EOT;
             <div id="widget_preview"></div>
             <div style="margin-top:15px;"><small class="black">Save the changes to see it in action.</small></div>
             <div style="margin-top:15px;"><small class="black">Note: Analytics feature can be enabled if you have Google Analytics _gaq code in your site. To see the analytics data you need to login to your Google Analytics account -> Content -> Event Tracking. Will not work in Google Default translation method.</small></div>
+            <div style="margin-top:15px;"><small class="black">Note: You will need to use Redirect translation methotd with "Operate with Pro version" on if you have installed the Pro version.</small></div>
         </div>
 
         <div style="clear:both;"></div>
@@ -525,6 +524,7 @@ EOT;
             <h4>Widget code</h4>
             You can edit this if you wish:<br />
             <textarea id="widget_code" name="widget_code" onchange="ShowWidgetPreview(this.value)" style="font-family:Monospace;font-size:11px;height:150px;width:565px;"><?php echo $widget_code; ?></textarea>
+            <?php wp_nonce_field('gtranslate-save'); ?>
         </div>
             <p class="submit"><input type="submit" class="button-primary" name="save" value="<?php _e('Save Changes'); ?>" /></p>
         </form>
@@ -534,6 +534,8 @@ EOT;
     }
 
     function control_options() {
+        check_admin_referer('gtranslate-save');
+
         $data = get_option('GTranslate');
 
         $data['pro_version'] = $_POST['pro_version'];
