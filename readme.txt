@@ -5,7 +5,7 @@ Donate link: http://edo.webmaster.am/gtranslate
 Tags: widget, plugin, sidebar, google, translate, translation, automatic translator, google translate, ajax translator, jquery translator
 Requires at least: 2.3
 Tested up to: 3.1
-Stable tag: 1.0.14
+Stable tag: 1.0.15
 
 Get translations with a single click between 58 languages (more than 98% of internet users) on your website!
 
@@ -13,7 +13,7 @@ Get translations with a single click between 58 languages (more than 98% of inte
 
 This module uses Google Translate automatic translation service to translate your web page with Google power. With 58 available languages your site will be available to more than 98% of internet users.
 
-Visit http://edo.webmaster.am/gtranslate for more details and features like <b>translation editing</b> and <b>SEO URLs</b>.
+Visit http://edo.webmaster.am/gtranslate?xyz=998 for more details and features like <b>translation editing</b> and <b>SEO URLs</b>.
 
 Please <u>use</u> http://edo.webmaster.am/forum/gtranslate/ for your questions and support requests!
 
