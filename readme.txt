@@ -5,7 +5,7 @@ Donate link: http://edo.webmaster.am/gtranslate
 Tags: widget, plugin, sidebar, google, translate, translation, automatic translator, google translate, ajax translator, jquery translator
 Requires at least: 2.3
 Tested up to: 3.1
-Stable tag: 1.0.16
+Stable tag: 1.0.17
 
 Get translations with a single click between 58 languages (more than 98% of internet users) on your website!
 
@@ -13,9 +13,9 @@ Get translations with a single click between 58 languages (more than 98% of inte
 
 This module uses Google Translate automatic translation service to translate your web page with Google power. With 58 available languages your site will be available to more than 98% of internet users.
 
-Visit http://edo.webmaster.am/gtranslate?xyz=998 for more details and features like <b>translation editing</b> and <b>SEO URLs</b>.
+Visit [GTranslate Pro](http://edo.webmaster.am/gtranslate?xyz=998) for more details and features like `translation editing`, `search engine indexing` and `SEO URLs`.
 
-Please <u>use</u> http://edo.webmaster.am/forum/gtranslate/ for your questions and support requests!
+Please `use` [GTranslate Forum](http://edo.webmaster.am/forum/gtranslate/) for your questions and support requests!
 
 * Hides "Suggest better translation" pop-up
 * Hides Google top frame after translation
@@ -26,7 +26,7 @@ Please <u>use</u> http://edo.webmaster.am/forum/gtranslate/ for your questions a
 * Option to translate the page on fly
 * Available styles Dropdown/Flags/flags with dropdown
 * Valid XHTML
-* Option to operate with Pro version to have SEF URLs, refine/edit translations manually and index translated pages in search engines
+* Option to operate with [Pro version](http://edo.webmaster.am/gtranslate?xyz=998) to have SEF URLs, refine/edit translations manually and index translated pages in search engines
 
 Keywords: google translation, google translate, google translator, automatic translator, automatic translation, ajax translator, ajax translate, jquery translator, jquery translate
 
@@ -43,7 +43,7 @@ To configure the widget go to Settings -> GTranslate
 == Frequently Asked Questions ==
 
 = It doesn't work, what to do? =
-Please feel free to create a new topic on ttp://edo.webmaster.am/forum/gtranslate/
+Please check the [Troubleshooting](http://edo.webmaster.am/forum/gtranslate/troubleshooting-gtranslate-free-t370.html) and feel free to create a new topic if you cannot find your case.
 
 = Where I can see analytics data? =
 You need to login to your Google Analytics account -> Content -> Event Tracking. The event name will be GTranslate and you will see event categories for each language code. If you want to see French language usage you can click on fr and you will see which pages are translated to French by your visitors.
@@ -62,6 +62,9 @@ Yes, you need to wrap the text you don't want to be translated with &lt;span cla
 1. Main View
 
 == Changelog ==
+
+= 1.0.17 =
+* Minor changes in readme.txt
 
 = 1.0.16 =
 * Added [GTranslate] syntax to be used inside wordpress articles/pages
