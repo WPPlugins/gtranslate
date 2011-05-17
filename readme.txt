@@ -5,13 +5,13 @@ Donate link: http://edo.webmaster.am/gtranslate
 Tags: widget, plugin, sidebar, google, translate, translation, automatic translator, google translate, ajax translator, jquery translator
 Requires at least: 2.3
 Tested up to: 3.1
-Stable tag: 1.0.20
+Stable tag: 1.0.21
 
 Get translations with a single click between 58 languages (more than 98% of internet users) on your website!
 
 == Description ==
 
-This module uses Google Translate automatic translation service to translate your web page with Google power. With 58 available languages your site will be available to more than 98% of internet users.
+This module uses Google Translate [automatic translation](http://edo.webmaster.am/gtranslate?xyz=998) service to [translate your web page](http://edo.webmaster.am/gtranslate?xyz=998) with Google power. With 58 available languages your site will be available to more than 98% of internet users.
 
 Visit [GTranslate Pro](http://edo.webmaster.am/gtranslate?xyz=998) for more details and features like `translation editing`, `search engine indexing` and `SEO URLs`.
 
@@ -26,9 +26,9 @@ Please `use` [GTranslate Forum](http://edo.webmaster.am/forum/gtranslate/) for y
 * Option to translate the page on fly
 * Available styles Dropdown/Flags/flags with dropdown
 * Valid XHTML
-* Option to operate with [Pro version](http://edo.webmaster.am/gtranslate?xyz=998) to have SEF URLs, refine/edit translations manually and index translated pages in search engines
+* Option to operate with [Pro version](http://edo.webmaster.am/gtranslate?xyz=998) to have SEF URLs, refine/edit translations manually and [index translated pages](http://edo.webmaster.am/gtranslate?xyz=998) in search engines
 
-Keywords: google translation, google translate, google translator, automatic translator, automatic translation, ajax translator, ajax translate, jquery translator, jquery translate
+Keywords: [website translation](http://edo.webmaster.am/gtranslate?xyz=998), [automatic website translation](http://edo.webmaster.am/gtranslate?xyz=998), [google translation](http://edo.webmaster.am/gtranslate?xyz=998), [google translate](http://edo.webmaster.am/gtranslate?xyz=998), [google translator](http://edo.webmaster.am/gtranslate?xyz=998), [automatic translator](http://edo.webmaster.am/gtranslate?xyz=998), [automatic translation](http://edo.webmaster.am/gtranslate?xyz=998), [ajax translator](http://edo.webmaster.am/gtranslate?xyz=998), [ajax translate](http://edo.webmaster.am/gtranslate?xyz=998), [jquery translator](http://edo.webmaster.am/gtranslate?xyz=998), [jquery translate](http://edo.webmaster.am/gtranslate?xyz=998)
 
 == Installation ==
 
@@ -62,6 +62,9 @@ Yes, you need to wrap the text you don't want to be translated with &lt;span cla
 1. Main View
 
 == Changelog ==
+
+= 1.0.21 =
+* Statistics collector temporarily disabled
 
 = 1.0.20 =
 * Changed the statistics collector server from Google AppEngine to GoDaddy
