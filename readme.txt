@@ -5,11 +5,13 @@ Donate link: http://edo.webmaster.am/gtranslate
 Tags: widget, plugin, sidebar, google, translate, translation, automatic translator, google translate, ajax translator, jquery translator
 Requires at least: 2.3
 Tested up to: 3.2
-Stable tag: 1.0.23
+Stable tag: 1.0.24
 
 Get translations with a single click between 58 languages (more than 98% of internet users) on your website!
 
 == Description ==
+
+![GTranslate](http://edo.webmaster.am/style/images/gtranslate_logo.png "GTranslate")
 
 This module uses Google Translate [automatic translation](http://edo.webmaster.am/gtranslate?xyz=998) service to [translate your web page](http://edo.webmaster.am/gtranslate?xyz=998) with Google power. With 58 available languages your site will be available to more than 98% of internet users.
 
@@ -62,10 +64,6 @@ Yes, you need to wrap the text you don't want to be translated with &lt;span cla
 1. Main View
 
 == Changelog ==
-
-= 1.0.25 =
-* Fixed installation notification on update event
-* Removed unnecessary commented code
 
 = 1.0.24 =
 * Tracking added for collecting statistics
