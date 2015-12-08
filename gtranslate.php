@@ -3,7 +3,7 @@
 Plugin Name: GTranslate
 Plugin URI: http://gtranslate.net/?xyz=998
 Description: Makes your website <strong>multilingual</strong> and available to the world using Google Translate. For support visit <a href="http://gtranslate.net/forum/">GTranslate Forum</a>.
-Version: 2.0.2
+Version: 2.0.3
 Author: Edvard Ananyan
 Author URI: http://gtranslate.net
 
@@ -34,6 +34,13 @@ add_action('init', array('GTranslate', 'enqueue_scripts'));
 add_shortcode('GTranslate', array('GTranslate', 'get_widget_code'));
 add_shortcode('gtranslate', array('GTranslate', 'get_widget_code'));
 
+if(is_admin()) {
+    global $pagenow;
+    if('plugins.php' === $pagenow) {
+        add_action('in_plugin_update_message-' . basename(dirname( __FILE__ )) . '/' . basename(__FILE__), array('GTranslate', 'update_message'), 20, 2);
+    }
+}
+
 class GTranslate extends WP_Widget {
     function activate() {
         $data = array(
@@ -47,6 +54,10 @@ class GTranslate extends WP_Widget {
 
     function deactivate() {
         // delete_option('GTranslate');
+    }
+
+    function update_message($plugin_data, $r) {
+        return print '<div style="color:#f33;">It is highly recommended to update to the latest version! <img src="//gtranslate.net/wp-logo.png" style="height:13px;vertical-align:middle;" border="0" title="GTranslate - your window to the world" alt="GTranslate"></div>';
     }
 
     function control() {
