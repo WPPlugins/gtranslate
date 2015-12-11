@@ -4,7 +4,7 @@ Author: Edvard Ananyan
 Tags: widget, plugin, sidebar, google, translate, translation, automatic translator, google translate, ajax translator, jquery translator, language translator, google translator, language translate, google language translator, translation, translate, multi language
 Requires at least: 2.8
 Tested up to: 4.4
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://www.paypal.me/EdvardAnanyan/10
@@ -374,9 +374,15 @@ You need to go to the language you want to edit, for instance, French: http://do
 
 == Screenshots ==
 
-1. Main View
+1. Dropdown with flags
+2. Nice dropdown with flags (closed)
+3. Nice dropdown with flags (open)
 
 == Changelog ==
+
+= 2.0.5 =
+* New widget look has been added: Nice dropdown with flags
+* Hiding and showing options in settings interface to be user friendly
 
 = 2.0.4 =
 * Added 34 new languages!

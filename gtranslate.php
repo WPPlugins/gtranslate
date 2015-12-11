@@ -3,7 +3,7 @@
 Plugin Name: GTranslate
 Plugin URI: http://gtranslate.net/?xyz=998
 Description: Makes your website <strong>multilingual</strong> and available to the world using Google Translate. For support visit <a href="http://gtranslate.net/forum/">GTranslate Forum</a>.
-Version: 2.0.4
+Version: 2.0.5
 Author: Edvard Ananyan
 Author URI: http://gtranslate.net
 
@@ -78,6 +78,7 @@ class GTranslate extends WP_Widget {
         $wp_plugin_url = trailingslashit( get_bloginfo('wpurl') ).PLUGINDIR.'/'. dirname( plugin_basename(__FILE__) );
 
         wp_enqueue_style('gtranslate-style', $wp_plugin_url.'/gtranslate-style'.$data['flag_size'].'.css');
+        wp_enqueue_script('jquery');
     }
 
     function widget($args) {
@@ -141,7 +142,8 @@ function RefreshDoWidgetCode() {
     var new_line = "\\n";
     var widget_preview = '<!-- GTranslate: http://gtranslate.net/ -->'+new_line;
     var widget_code = '';
-    var translation_method = jQuery('#translation_method').val();
+    var translation_method = 'onfly'; //jQuery('#translation_method').val();
+    var widget_look = jQuery('#widget_look').val();
     var default_language = jQuery('#default_language').val();
     var flag_size = jQuery('#flag_size').val();
     var pro_version = jQuery('#pro_version:checked').length > 0 ? true : false;
@@ -149,8 +151,36 @@ function RefreshDoWidgetCode() {
     var new_window = jQuery('#new_window:checked').length > 0 ? true : false;
     var analytics = jQuery('#analytics:checked').length > 0 ? true : false;
 
-    if(pro_version || enterprise_version)
+    if(pro_version || enterprise_version) {
         translation_method = 'redirect';
+        jQuery('#new_window_option').show();
+    } else {
+        jQuery('#new_window_option').hide();
+    }
+
+    if(widget_look == 'dropdown' || widget_look == 'flags_dropdown') {
+        jQuery('#dropdown_languages_option').show();
+    } else {
+        jQuery('#dropdown_languages_option').hide();
+    }
+
+    if(widget_look == 'flags' || widget_look == 'flags_dropdown' || widget_look == 'dropdown_with_flags') {
+        jQuery('#flag_languages_option').show();
+    } else {
+        jQuery('#flag_languages_option').hide();
+    }
+
+    if(widget_look == 'flags' || widget_look == 'dropdown' || widget_look == 'dropdown_with_flags') {
+        jQuery('#line_break_option').hide();
+    } else {
+        jQuery('#line_break_option').show();
+    }
+
+    if(widget_look == 'dropdown_with_flags' || widget_look == 'dropdown') {
+        jQuery('#flag_size_option').hide();
+    } else {
+        jQuery('#flag_size_option').show();
+    }
 
     if(pro_version && enterprise_version)
         pro_version = false;
@@ -178,7 +208,8 @@ function RefreshDoWidgetCode() {
         widget_preview += '<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"><\/script>'+new_line;
     } else if(translation_method == 'on_fly' || translation_method == 'redirect' || translation_method == 'onfly') {
         // Adding flags
-        if(jQuery('#show_flags:checked').length) {
+        if(widget_look == 'flags' || widget_look == 'flags_dropdown' /* jQuery('#show_flags:checked').length */) {
+            //console.log('adding flags');
             jQuery.each(languages, function(i, val) {
                 lang = language_codes[i];
                 if(jQuery('#fincl_langs'+lang+':checked').length) {
@@ -198,8 +229,9 @@ function RefreshDoWidgetCode() {
         }
 
         // Adding dropdown
-        if(jQuery('#show_dropdown:checked').length) {
-            if(jQuery('#show_flags:checked').length && jQuery('#add_new_line:checked').length)
+        if(widget_look == 'dropdown' || widget_look == 'flags_dropdown' /* jQuery('#show_dropdown:checked').length */) {
+            //console.log('adding dropdown');
+            if(/* jQuery('#show_flags:checked').length*/ (widget_look == 'flags' || widget_look == 'flags_dropdown') && jQuery('#add_new_line:checked').length)
                 widget_preview += '<br />';
             else
                 widget_preview += ' ';
@@ -217,6 +249,8 @@ function RefreshDoWidgetCode() {
 
         // Adding onfly html and css
         if(translation_method == 'onfly') {
+            //console.log('adding onfly html, css and javascript');
+
             widget_code += '<style type="text/css">'+new_line;
             widget_code += '<!--'+new_line;
             widget_code += "#goog-gt-tt {display:none !important;}"+new_line;
@@ -236,7 +270,63 @@ function RefreshDoWidgetCode() {
             widget_code += '<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit2"><\/script>'+new_line;
         }
 
+        if(widget_look == 'dropdown_with_flags') {
+            // Adding slider html
+            widget_preview += '<div class="switcher notranslate">'+new_line;
+            widget_preview += '<div class="selected">'+new_line;
+            widget_preview += '<a href="#" onclick="return false;"><span class="gflag" style="background-position:-'+languages_map[default_language.replace('-', '')+'_x']+'px -'+languages_map[default_language.replace('-', '')+'_y']+'px;"><img src="$wp_plugin_url/blank.png" height="'+16+'" width="'+16+'" alt="'+default_language+'" /></span>'+languages[language_codes.indexOf(default_language)]+'</a>'+new_line;
+            widget_preview += '</div>'+new_line;
+            widget_preview += '<div class="option">'+new_line;
+            jQuery.each(languages, function(i, val) {
+                lang = language_codes[i];
+                if(jQuery('#fincl_langs'+lang+':checked').length) {
+                    lang_name = val;
+                    flag_x = languages_map[lang.replace('-', '')+'_x'];
+                    flag_y = languages_map[lang.replace('-', '')+'_y'];
+
+                    var href = '#';
+                    if(pro_version)
+                        href = (lang == default_language) ? '$site_url' : '$site_url'.replace('$site_url'.split('/').slice(0, 3).join('/'), '$site_url'.split('/').slice(0, 3).join('/')+'/'+lang);
+                    else if(enterprise_version)
+                        href = (lang == default_language) ? '$site_url' : '$site_url'.replace('$site_url'.split('/').slice(2, 3)[0].replace('www.', ''), lang + '.' + '$site_url'.split('/').slice(2, 3)[0].replace('www.', '')).replace('://www.', '://');
+
+                    widget_preview += '<a href="'+href+'" onclick="doGTranslate(\''+default_language+'|'+lang+'\');jQuery(this).parent().parent().find(\'div.selected a\').html(jQuery(this).html());return false;" title="'+lang_name+'" class="nturl'+(default_language == lang ? ' selected' : '')+'"><span class="gflag" style="background-position:-'+flag_x+'px -'+flag_y+'px;"><img src="$wp_plugin_url/blank.png" height="'+16+'" width="'+16+'" alt="'+lang+'" /></span>'+lang_name+'</a>';
+                }
+            });
+
+            widget_preview += '</div>'+new_line;
+            widget_preview += '</div>'+new_line;
+
+            // Adding slider javascript
+            widget_preview += '<script type="text/javascript">'+new_line;
+            widget_preview += "jQuery('.switcher .selected').click(function() {if(!(jQuery('.switcher .option').is(':visible'))) {jQuery('.switcher .option').stop(true,true).delay(50).slideDown(800);}});"+new_line;
+            widget_preview += "jQuery('body').not('.switcher .selected').mousedown(function() {if(jQuery('.switcher .option').is(':visible')) {jQuery('.switcher .option').stop(true,true).delay(300).slideUp(800);}});"+new_line;
+            widget_preview += '<\/script>'+new_line;
+
+            // Adding slider css
+            widget_preview += '<style type="text/css">'+new_line;
+            widget_preview += '<!--'+new_line;
+            widget_preview += 'span.gflag {font-size:16px;padding:1px 0;background-repeat:no-repeat;background-image:url($wp_plugin_url/16.png);}'+new_line;
+            widget_preview += 'span.gflag img {border:0;margin-top:2px;}'+new_line;
+            widget_preview += '.switcher {font-family:Arial;font-size:10pt;text-align:left;cursor:pointer;overflow:hidden;width:163px;line-height:16px;}'+new_line;
+            widget_preview += '.switcher a {text-decoration:none;display:block;font-size:10pt;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box;}'+new_line;
+            widget_preview += '.switcher a span.gflag {margin-right:3px;padding:0;display:block;float:left;}'+new_line;
+            widget_preview += '.switcher .selected {background:#FFFFFF url($wp_plugin_url/switcher.png) repeat-x;position:relative;z-index:9999;}'+new_line;
+            widget_preview += '.switcher .selected a {border:1px solid #CCCCCC;background:url($wp_plugin_url/arrow_down.png) 146px center no-repeat;color:#666666;padding:3px 5px;width:151px;}'+new_line;
+            widget_preview += '.switcher .selected a:hover {background:#F0F0F0 url($wp_plugin_url/arrow_down.png) 146px center no-repeat;}'+new_line;
+            widget_preview += '.switcher .option {position:relative;z-index:9998;border-left:1px solid #CCCCCC;border-right:1px solid #CCCCCC;border-bottom:1px solid #CCCCCC;background-color:#EEEEEE;display:none;width:161px;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box;}'+new_line;
+            widget_preview += '.switcher .option a {color:#000;padding:3px 5px;}'+new_line;
+            widget_preview += '.switcher .option a:hover {background:#FFC;}'+new_line;
+            widget_preview += '.switcher .option a.selected {background:#FFC;}'+new_line;
+            widget_preview += '#selected_lang_name {float: none;}'+new_line;
+            widget_preview += '.l_name {float: none !important;margin: 0;}'+new_line;
+            widget_preview += '-->'+new_line;
+            widget_preview += '</style>'+new_line+new_line;
+        }
+
         // Adding javascript
+        //console.log('adding doGTranslate javascript');
+
         widget_code += new_line+new_line;
         widget_code += '<script type="text/javascript">'+new_line;
         widget_code += '/* <![CDATA[ */'+new_line;
@@ -281,6 +371,10 @@ function RefreshDoWidgetCode() {
             widget_code += 'function gfg(name) {name=name.replace(/[\[]/,"\\\[").replace(/[\]]/,"\\\]");var regexS="[\\?&]"+name+"=([^&#]*)";var regex=new RegExp(regexS);var results=regex.exec(location.href);if(results==null)return "";return results[1];}'+new_line;
         } else if(translation_method == 'onfly') {
             widget_code += "function GTranslateFireEvent(element,event){try{if(document.createEventObject){var evt=document.createEventObject();element.fireEvent('on'+event,evt)}else{var evt=document.createEvent('HTMLEvents');evt.initEvent(event,true,true);element.dispatchEvent(evt)}}catch(e){}}function doGTranslate(lang_pair){if(lang_pair.value)lang_pair=lang_pair.value;if(lang_pair=='')return;var lang=lang_pair.split('|')[1];var teCombo;var sel=document.getElementsByTagName('select');for(var i=0;i<sel.length;i++)if(sel[i].className=='goog-te-combo')teCombo=sel[i];if(document.getElementById('google_translate_element2')==null||document.getElementById('google_translate_element2').innerHTML.length==0||teCombo.length==0||teCombo.innerHTML.length==0){setTimeout(function(){doGTranslate(lang_pair)},500)}else{teCombo.value=lang;GTranslateFireEvent(teCombo,'change');GTranslateFireEvent(teCombo,'change')}}"+new_line;
+            if(widget_look == 'dropdown_with_flags') {
+                widget_code += "function GTranslateGetCurrentLang() {var keyValue = document.cookie.match('(^|;) ?googtrans=([^;]*)(;|$)');return keyValue ? keyValue[2].split('/')[2] : null;}"+new_line;
+                widget_code += "if(GTranslateGetCurrentLang() != null)jQuery(document).ready(function() {jQuery('div.switcher div.selected a').html(jQuery('div.switcher div.option').find('span.gflag img[alt=\"'+GTranslateGetCurrentLang()+'\"]').parent().parent().html());});"+new_line;
+            }
         }
 
         widget_code += '/* ]]> */'+new_line;
@@ -303,6 +397,8 @@ function ShowWidgetPreview(widget_preview) {
 
     jQuery('head').append( jQuery('<link rel="stylesheet" type="text/css" />').attr('href', '$wp_plugin_url/gtranslate-style'+jQuery('#flag_size').val()+'.css') );
     jQuery('#widget_preview').html(widget_preview);
+    if(jQuery('#widget_look').val() == 'dropdown_with_flags')
+        jQuery('#widget_preview').prepend('<p style="color:#f44;margin-top:5px;">This look is new, if you are having issues, please post on <a href="http://gtranslate.net/forum/" target="_blank">GTranslate Forum</a></p>');
 }
 
 jQuery('#pro_version').attr('checked', '$pro_version'.length > 0);
@@ -311,12 +407,40 @@ jQuery('#new_window').attr('checked', '$new_window'.length > 0);
 jQuery('#analytics').attr('checked', '$analytics'.length > 0);
 jQuery('#load_jquery').attr('checked', '$load_jquery'.length > 0);
 jQuery('#add_new_line').attr('checked', '$add_new_line'.length > 0);
-jQuery('#show_dropdown').attr('checked', '$show_dropdown'.length > 0);
-jQuery('#show_flags').attr('checked', '$show_flags'.length > 0);
+//jQuery('#show_dropdown').attr('checked', '$show_dropdown'.length > 0);
+//jQuery('#show_flags').attr('checked', '$show_flags'.length > 0);
 
 jQuery('#default_language').val('$default_language');
-jQuery('#translation_method').val('$translation_method');
+//jQuery('#translation_method').val('$translation_method');
+jQuery('#widget_look').val('$widget_look');
 jQuery('#flag_size').val('$flag_size');
+
+if(jQuery('#pro_version:checked').length || jQuery('#enterprise_version:checked').length)
+    jQuery('#new_window_option').show();
+
+if('$widget_look' == 'dropdown' || '$widget_look' == 'flags_dropdown') {
+    jQuery('#dropdown_languages_option').show();
+} else {
+    jQuery('#dropdown_languages_option').hide();
+}
+
+if('$widget_look' == 'flags' || '$widget_look' == 'flags_dropdown' || '$widget_look' == 'dropdown_with_flags') {
+    jQuery('#flag_languages_option').show();
+} else {
+    jQuery('#flag_languages_option').hide();
+}
+
+if('$widget_look' == 'flags' || '$widget_look' == 'dropdown' || '$widget_look' == 'dropdown_with_flags') {
+    jQuery('#line_break_option').hide();
+} else {
+    jQuery('#line_break_option').show();
+}
+
+if('$widget_look' == 'dropdown_with_flags' || '$widget_look' == 'dropdown') {
+    jQuery('#flag_size_option').hide();
+} else {
+    jQuery('#flag_size_option').show();
+}
 
 if(jQuery('#widget_code').val() == '')
     RefreshDoWidgetCode();
@@ -344,13 +468,24 @@ foreach($fincl_langs as $lang)
                 <h3 id="settings">Widget options</h3>
                 <div class="inside">
                     <table style="width:100%;" cellpadding="4">
-                    <tr>
+                    <!--tr>
                         <td class="option_name">Translation method:</td>
                         <td>
                             <select id="translation_method" name="translation_method" onChange="RefreshDoWidgetCode()">
                                 <option value="google_default">Google Default</option>
                                 <option value="redirect">Redirect</option>
                                 <option value="onfly">On Fly</option>
+                            </select>
+                        </td>
+                    </tr-->
+                    <tr>
+                        <td class="option_name">Widget look:</td>
+                        <td>
+                            <select id="widget_look" name="widget_look" onChange="RefreshDoWidgetCode()">
+                                <option value="flags_dropdown">Flags and dropdown</option>
+                                <option value="dropdown_with_flags">Nice dropdown with flags</option>
+                                <option value="dropdown">Dropdown</option>
+                                <option value="flags">Flags</option>
                             </select>
                         </td>
                     </tr>
@@ -454,10 +589,6 @@ foreach($fincl_langs as $lang)
                         </td>
                     </tr>
                     <tr>
-                        <td class="option_name">Open in new window:</td>
-                        <td><input id="new_window" name="new_window" value="1" type="checkbox" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/></td>
-                    </tr>
-                    <tr>
                         <td class="option_name">Analytics:</td>
                         <td><input id="analytics" name="analytics" value="1" type="checkbox" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/></td>
                     </tr>
@@ -469,11 +600,16 @@ foreach($fincl_langs as $lang)
                         <td class="option_name">Operate with Enterprise version:</td>
                         <td><input id="enterprise_version" name="enterprise_version" value="1" type="checkbox" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/></td>
                     </tr>
-                    <tr>
+                    <tr id="new_window_option" style="display:none;">
+                        <td class="option_name">Open in new window:</td>
+                        <td><input id="new_window" name="new_window" value="1" type="checkbox" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/></td>
+                    </tr>
+
+                    <!--tr>
                         <td class="option_name">Show flags:</td>
                         <td><input id="show_flags" name="show_flags" value="1" type="checkbox" checked="checked" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/></td>
-                    </tr>
-                    <tr>
+                    </tr-->
+                    <tr id="flag_size_option">
                         <td class="option_name">Flag size:</td>
                         <td>
                         <select id="flag_size"  name="flag_size" onchange="RefreshDoWidgetCode()">
@@ -483,7 +619,7 @@ foreach($fincl_langs as $lang)
                         </select>
                         </td>
                     </tr>
-                    <tr>
+                    <tr id="flag_languages_option" style="display:none;">
                         <td class="option_name" colspan="2">Flag languages:<br /><br />
 
                         <div>
@@ -557,15 +693,15 @@ foreach($fincl_langs as $lang)
                         <br /><br />
                         </td>
                     </tr>
-                    <tr>
+                    <tr id="line_break_option" style="display:none;">
                         <td class="option_name">Line break after flags:</td>
                         <td><input id="add_new_line" name="add_new_line" value="1" type="checkbox" checked="checked" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/></td>
                     </tr>
-                    <tr>
+                    <!--tr>
                         <td class="option_name">Show dropdown:</td>
                         <td><input id="show_dropdown" name="show_dropdown" value="1" type="checkbox" checked="checked" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/></td>
-                    </tr>
-                    <tr>
+                    </tr-->
+                    <tr id="dropdown_languages_option" style="display:none;">
                         <td class="option_name" colspan="2">Dropdown languages:<br /><br />
                         <div>
                         <div style="width:25%;float:left;">
@@ -794,10 +930,11 @@ foreach($fincl_langs as $lang)
         $data['analytics'] = isset($_POST['analytics']) ? $_POST['analytics'] : '';
         $data['load_jquery'] = isset($_POST['load_jquery']) ? $_POST['load_jquery'] : '';
         $data['add_new_line'] = isset($_POST['add_new_line']) ? $_POST['add_new_line'] : '';
-        $data['show_dropdown'] = isset($_POST['show_dropdown']) ? $_POST['show_dropdown'] : '';
-        $data['show_flags'] = isset($_POST['show_flags']) ? $_POST['show_flags'] : '';
+        //$data['show_dropdown'] = isset($_POST['show_dropdown']) ? $_POST['show_dropdown'] : '';
+        //$data['show_flags'] = isset($_POST['show_flags']) ? $_POST['show_flags'] : '';
         $data['default_language'] = $_POST['default_language'];
         $data['translation_method'] = $_POST['translation_method'];
+        $data['widget_look'] = $_POST['widget_look'];
         $data['flag_size'] = $_POST['flag_size'];
         $data['widget_code'] = stripslashes($_POST['widget_code']);
         $data['incl_langs'] = $_POST['incl_langs'];
@@ -814,11 +951,12 @@ foreach($fincl_langs as $lang)
         $data['analytics'] = isset($data['analytics']) ? $data['analytics'] : '';
         $data['load_jquery'] = isset($data['load_jquery']) ? $data['load_jquery'] : '1';
         $data['add_new_line'] = isset($data['add_new_line']) ? $data['add_new_line'] : '1';
-        $data['show_dropdown'] = isset($data['show_dropdown']) ? $data['show_dropdown'] : '1';
-        $data['show_flags'] = isset($data['show_flags']) ? $data['show_flags'] : '1';
+        //$data['show_dropdown'] = isset($data['show_dropdown']) ? $data['show_dropdown'] : '1';
+        //$data['show_flags'] = isset($data['show_flags']) ? $data['show_flags'] : '1';
         $data['default_language'] = isset($data['default_language']) ? $data['default_language'] : 'en';
         $data['translation_method'] = isset($data['translation_method']) ? $data['translation_method'] : 'onfly';
         if($data['translation_method'] == 'on_fly') $data['translation_method'] = 'redirect';
+        $data['widget_look'] = isset($data['widget_look']) ? $data['widget_look'] : 'flags_dropdown';
         $data['flag_size'] = isset($data['flag_size']) ? $data['flag_size'] : '16';
         $data['widget_code'] = isset($data['widget_code']) ? $data['widget_code'] : '';
         $data['incl_langs'] = isset($data['incl_langs']) ? $data['incl_langs'] : array();
