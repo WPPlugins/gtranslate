@@ -3,7 +3,7 @@
 Plugin Name: GTranslate
 Plugin URI: http://gtranslate.net/?xyz=998
 Description: Makes your website <strong>multilingual</strong> and available to the world using Google Translate. For support visit <a href="http://gtranslate.net/forum/">GTranslate Forum</a>.
-Version: 2.0.5
+Version: 2.0.6
 Author: Edvard Ananyan
 Author URI: http://gtranslate.net
 
@@ -593,12 +593,12 @@ foreach($fincl_langs as $lang)
                         <td><input id="analytics" name="analytics" value="1" type="checkbox" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/></td>
                     </tr>
                     <tr>
-                        <td class="option_name">Operate with Pro version:</td>
-                        <td><input id="pro_version" name="pro_version" value="1" type="checkbox" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/></td>
+                        <td class="option_name">* Sub-directory URL structure:<br><small>http://example.com/<b>ru</b>/</small></td>
+                        <td><input id="pro_version" name="pro_version" value="1" type="checkbox" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/> <a href="https://gtranslate.io/?xyz=998#pricing" target="_blank">* paid plans only</a></td>
                     </tr>
                     <tr>
-                        <td class="option_name">Operate with Enterprise version:</td>
-                        <td><input id="enterprise_version" name="enterprise_version" value="1" type="checkbox" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/></td>
+                        <td class="option_name">* Sub-domain URL structure:<br><small>http://<b>es</b>.example.com/</small></td>
+                        <td><input id="enterprise_version" name="enterprise_version" value="1" type="checkbox" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/> <a href="https://gtranslate.io/?xyz=998#pricing" target="_blank">* paid plans only</a></td>
                     </tr>
                     <tr id="new_window_option" style="display:none;">
                         <td class="option_name">Open in new window:</td>
@@ -865,7 +865,7 @@ foreach($fincl_langs as $lang)
                 <div class="postbox">
                     <h3 id="settings">Useful info</h3>
                     <div class="inside">
-                        Upgrade to <a href="http://gtranslate.net/features?p=wp&xyz=998" target="_blank">GTranslate Enterprise</a> to have the following features:
+                        Upgrade to <a href="https://gtranslate.io/?xyz=998#pricing" target="_blank">GTranslate Enterprise</a> to have the following features:
                         <ul style="list-style-type: square;padding-left:40px;">
                             <li>Enable search engine indexing</li>
                             <li>Search engine friendly (SEF) URLs</li>
@@ -877,7 +877,7 @@ foreach($fincl_langs as $lang)
                             <li>SSL support</li>
                         </ul>
 
-                        <a href="http://gtranslate.net/features?p=wp&xyz=998" target="_blank">More Info</a>
+                        <a href="https://gtranslate.io/?xyz=998#pricing" target="_blank">More Info</a>
                     </div>
                 </div>
             </div>
@@ -891,7 +891,7 @@ foreach($fincl_langs as $lang)
             </div>
             <div id="poststuff">
                 <div class="postbox">
-                    <h3 id="settings">GTranslate Enterprise Video</h3>
+                    <h3 id="settings">Translation Delivery Network</h3>
                     <div class="inside">
                         <iframe src="//player.vimeo.com/video/38686858?title=1&amp;byline=0&amp;portrait=0" width="568" height="360" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
                     </div>
