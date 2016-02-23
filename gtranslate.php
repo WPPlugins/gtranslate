@@ -3,7 +3,7 @@
 Plugin Name: GTranslate
 Plugin URI: https://gtranslate.io/?xyz=998
 Description: Makes your website <strong>multilingual</strong> and available to the world using Google Translate. For support visit <a href="http://gtranslate.net/forum/">GTranslate Forum</a>.
-Version: 2.0.8
+Version: 2.0.9
 Author: Edvard Ananyan
 Author URI: https://gtranslate.io
 
@@ -420,8 +420,6 @@ jQuery('#new_window').attr('checked', '$new_window'.length > 0);
 jQuery('#analytics').attr('checked', '$analytics'.length > 0);
 jQuery('#load_jquery').attr('checked', '$load_jquery'.length > 0);
 jQuery('#add_new_line').attr('checked', '$add_new_line'.length > 0);
-//jQuery('#show_dropdown').attr('checked', '$show_dropdown'.length > 0);
-//jQuery('#show_flags').attr('checked', '$show_flags'.length > 0);
 
 jQuery('#default_language').val('$default_language');
 //jQuery('#translation_method').val('$translation_method');
