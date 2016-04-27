@@ -3,7 +3,7 @@
 Plugin Name: GTranslate
 Plugin URI: https://gtranslate.io/?xyz=998
 Description: Makes your website <strong>multilingual</strong> and available to the world using Google Translate. For support visit <a href="https://gtranslate.io/forum/">GTranslate Forum</a>.
-Version: 2.0.11
+Version: 2.0.12
 Author: Edvard Ananyan
 Author URI: https://gtranslate.io
 
@@ -91,6 +91,11 @@ class GTranslate extends WP_Widget {
             echo '<b>Notice:</b> Please configure GTranslate from WP-Admin -> Settings -> GTranslate to see it in action.';
         else
             echo $data['widget_code'];
+
+        if(isset($_SERVER['HTTP_X_GT_LANG'])) {
+	        echo '<script>jQuery(document).ready(function() {jQuery(\'.switcher div.selected a\').html(jQuery(".switcher div.option a[onclick*=\'|'.$_SERVER['HTTP_X_GT_LANG'].'\']").html())});</script>';
+	    }
+
         echo $args['after_widget'];
     }
 
@@ -104,6 +109,11 @@ class GTranslate extends WP_Widget {
             echo '<b>Notice:</b> Please configure GTranslate from WP-Admin -> Settings -> GTranslate to see it in action.';
         else
             echo $data['widget_code'];
+
+        if(isset($_SERVER['HTTP_X_GT_LANG'])) {
+	        echo '<script>jQuery(document).ready(function() {jQuery(\'.switcher div.selected a\').html(jQuery(".switcher div.option a[onclick*=\'|'.$_SERVER['HTTP_X_GT_LANG'].'\']").html())});</script>';
+	    }
+
         echo $args['after_widget'];
     }
 
@@ -113,8 +123,12 @@ class GTranslate extends WP_Widget {
 
         if(empty($data['widget_code']))
             return '<b>Notice:</b> Please configure GTranslate from WP-Admin -> Settings -> GTranslate to see it in action.';
-        else
-            return $data['widget_code'];
+        else {
+	        if(isset($_SERVER['HTTP_X_GT_LANG'])) {
+	            return $data['widget_code'] . '<script>jQuery(document).ready(function() {jQuery(\'.switcher div.selected a\').html(jQuery(".switcher div.option a[onclick*=\'|'.$_SERVER['HTTP_X_GT_LANG'].'\']").html())});</script>';
+	        } else
+            	return $data['widget_code'];
+        }
     }
 
     public static function register() {
