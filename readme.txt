@@ -4,7 +4,7 @@ Author: Edvard Ananyan
 Tags: widget, plugin, sidebar, google, translate, translation, localization, google translate, multilingual, multilanguage
 Requires at least: 2.8
 Tested up to: 4.5
-Stable tag: 2.0.13
+Stable tag: 2.0.14
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://gtranslate.io/?xyz=998#pricing
@@ -391,6 +391,10 @@ You need to go to the language you want to edit, for instance, French: http://do
 3. Nice dropdown with flags (open)
 
 == Changelog ==
+
+= 2.0.14 =
+* Fix for javascript CDATA
+* Support for Google new analytics.js added
 
 = 2.0.13 =
 * Notifications added
