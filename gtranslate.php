@@ -3,7 +3,7 @@
 Plugin Name: GTranslate
 Plugin URI: https://gtranslate.io/?xyz=998
 Description: Makes your website <strong>multilingual</strong> and available to the world using Google Translate. For support visit <a href="https://gtranslate.io/forum/">GTranslate Forum</a>.
-Version: 2.0.14
+Version: 2.0.15
 Author: Edvard Ananyan
 Author URI: https://gtranslate.io
 
@@ -29,6 +29,7 @@ Author URI: https://gtranslate.io
 add_action('widgets_init', array('GTranslate', 'register'));
 register_activation_hook(__FILE__, array('GTranslate', 'activate'));
 register_deactivation_hook(__FILE__, array('GTranslate', 'deactivate'));
+add_filter('plugin_action_links_' . plugin_basename(__FILE__), array('GTranslate', 'settings_link'));
 add_action('admin_menu', array('GTranslate', 'admin_menu'));
 add_action('init', array('GTranslate', 'enqueue_scripts'));
 add_shortcode('GTranslate', array('GTranslate', 'get_widget_code'));
@@ -56,6 +57,11 @@ class GTranslate extends WP_Widget {
 
     public static function deactivate() {
         // delete_option('GTranslate');
+    }
+
+    public static function settings_link($links) {
+        $settings_link = array('<a href="' . admin_url('options-general.php?page=gtranslate_options') . '">Settings</a>');
+        return array_merge($links, $settings_link);
     }
 
     public static function update_message($plugin_data, $r) {
@@ -294,6 +300,8 @@ function RefreshDoWidgetCode() {
             widget_code += 'function googleTranslateElementInit2() {new google.translate.TranslateElement({pageLanguage: \'';
             widget_code += default_language;
             widget_code += '\',autoDisplay: false';
+            //if(analytics)
+            //	widget_code += ",gaTrack: (typeof ga!='undefined'),gaId: (typeof ga!='undefined' ? ga.getAll()[0].get('trackingId') : '')";
             widget_code += "}, 'google_translate_element2');}"+new_line;
             widget_code += '<\/script>';
             widget_code += '<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit2"><\/script>'+new_line;
@@ -482,7 +490,7 @@ foreach($fincl_langs as $lang)
     $script .= "jQuery('#fincl_langs$lang').attr('checked', true);\n";
 ?>
 
-        <form id="gtranslate" name="form1" method="post" action="<?php echo admin_url() . '/options-general.php?page=gtranslate_options' ?>">
+        <form id="gtranslate" name="form1" method="post" action="<?php echo admin_url('options-general.php?page=gtranslate_options'); ?>">
 
         <div class="postbox-container og_left_col">
 
