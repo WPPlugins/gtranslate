@@ -3,7 +3,7 @@
 Plugin Name: GTranslate
 Plugin URI: https://gtranslate.io/?xyz=998
 Description: Makes your website <strong>multilingual</strong> and available to the world using Google Translate. For support visit <a href="https://gtranslate.io/forum/">GTranslate Forum</a>.
-Version: 2.0.16
+Version: 2.0.17
 Author: Edvard Ananyan
 Author URI: https://gtranslate.io
 
@@ -146,7 +146,7 @@ class GTranslate extends WP_Widget {
         ?>
         <div class="wrap">
         <div id="icon-options-general" class="icon32"><br/></div>
-        <h2><img src="//gtranslate.net/wp-logo.png" border="0" title="GTranslate - your window to the world" alt="GTranslate"></h2>
+        <h2><img src="<?php echo trailingslashit( get_bloginfo('wpurl') ).PLUGINDIR.'/'. dirname( plugin_basename(__FILE__) ); ?>/gt-logo.png" border="0" title="GTranslate - your window to the world" alt="GTranslate"></h2>
         <?php
         if(isset($_POST['save']) and $_POST['save'])
             GTranslate::control_options();
@@ -974,21 +974,19 @@ foreach($fincl_langs as $lang)
 
         $data = get_option('GTranslate');
 
-        $data['pro_version'] = isset($_POST['pro_version']) ? $_POST['pro_version'] : '';
-        $data['enterprise_version'] = isset($_POST['enterprise_version']) ? $_POST['enterprise_version'] : '';
-        $data['new_window'] = isset($_POST['new_window']) ? $_POST['new_window'] : '';
-        $data['analytics'] = isset($_POST['analytics']) ? $_POST['analytics'] : '';
-        $data['load_jquery'] = isset($_POST['load_jquery']) ? $_POST['load_jquery'] : '';
-        $data['add_new_line'] = isset($_POST['add_new_line']) ? $_POST['add_new_line'] : '';
-        //$data['show_dropdown'] = isset($_POST['show_dropdown']) ? $_POST['show_dropdown'] : '';
-        //$data['show_flags'] = isset($_POST['show_flags']) ? $_POST['show_flags'] : '';
-        $data['default_language'] = $_POST['default_language'];
-        $data['translation_method'] = 'onfly'; //$_POST['translation_method'];
-        $data['widget_look'] = $_POST['widget_look'];
-        $data['flag_size'] = $_POST['flag_size'];
-        $data['widget_code'] = stripslashes($_POST['widget_code']);
-        $data['incl_langs'] = $_POST['incl_langs'];
-        $data['fincl_langs'] = $_POST['fincl_langs'];
+        $data['pro_version'] = isset($_POST['pro_version']) ? intval($_POST['pro_version']) : '';
+        $data['enterprise_version'] = isset($_POST['enterprise_version']) ? intval($_POST['enterprise_version']) : '';
+        $data['new_window'] = isset($_POST['new_window']) ? intval($_POST['new_window']) : '';
+        $data['analytics'] = isset($_POST['analytics']) ? intval($_POST['analytics']) : '';
+        $data['load_jquery'] = isset($_POST['load_jquery']) ? intval($_POST['load_jquery']) : '';
+        $data['add_new_line'] = isset($_POST['add_new_line']) ? intval($_POST['add_new_line']) : '';
+        $data['default_language'] = isset($_POST['default_language']) ? sanitize_text_field($_POST['default_language']) : 'en';
+        $data['translation_method'] = 'onfly';
+        $data['widget_look'] = isset($_POST['widget_look']) ? sanitize_text_field($_POST['widget_look']) : 'flags_dropdown';
+        $data['flag_size'] = isset($_POST['flag_size']) ? intval($_POST['flag_size']) : '16';
+        $data['widget_code'] = isset($_POST['widget_code']) ? stripslashes($_POST['widget_code']) : '';
+        $data['incl_langs'] = (isset($_POST['incl_langs']) and is_array($_POST['incl_langs'])) ? $_POST['incl_langs'] : array('en');
+        $data['fincl_langs'] = (isset($_POST['fincl_langs']) and is_array($_POST['fincl_langs'])) ? $_POST['fincl_langs'] : array('en');
 
         echo '<p style="color:red;">Changes Saved</p>';
         update_option('GTranslate', $data);
