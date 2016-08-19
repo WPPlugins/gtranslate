@@ -4,7 +4,7 @@ Author: Edvard Ananyan
 Tags: translation proxy, localization, translate, translation, localization, google translate, language, multilingual, multilanguage, bilingual, tradurre, traducir, traduire, traduzione, ubersetzung, mehrsprachig, oversette, oversatta, vertaling, vertaler, meertalig
 Requires at least: 2.8
 Tested up to: 4.6
-Stable tag: 2.0.15
+Stable tag: 2.0.16
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://gtranslate.io/?xyz=998#pricing
@@ -15,7 +15,7 @@ GTranslate - Google Translate for WordPress will make your website multilingual 
 
 GTranslate plugin uses Google Translate automatic translation service to **translate your wordpress website** with Google power. With 103 available languages your site will be available to more than 99% of internet users. Our paid versions are **fully SEO compatible** which will **increase your international traffic and sales**.
 
-GTranslate is a leading Google Translate provider since 2008 and powers more than 500.000 websites worldwide.
+GTranslate is a leading website translation services provider since 2008 and powers more than 500.000 websites worldwide.
 
 Please use [GTranslate Support](https://gtranslate.io/?xyz=998#contact) for your questions and support requests! We have Live Chat, Helpdesk and Support Forum.
 
@@ -30,6 +30,7 @@ Please check our [FAQ](https://gtranslate.io/?xyz=998#faq) to get quick answers.
 * Flags combined in one file to load faster
 * Google Analytics integration
 * Translates the site on the fly
+* Google language translator widget
 * Available styles Dropdown/Flags/Flags with dropdown/Nice dropdown with flags
 * Valid XHTML
 * You can manually correct translations (paid)
@@ -393,6 +394,11 @@ You need to go to the language you want to edit, for instance, French: http://do
 3. Nice dropdown with flags (open)
 
 == Changelog ==
+
+= 2.0.16 =
+* Fixed possible Cross-Site-Scripting security issue
+* GTranslate logo moved to localhost
+* Update notice removed
 
 = 2.0.15 =
 * Fix for not saving GTranslate configuration on some hostings
