@@ -3,7 +3,7 @@
 Plugin Name: GTranslate
 Plugin URI: https://gtranslate.io/?xyz=998
 Description: Makes your website <strong>multilingual</strong> and available to the world using Google Translate. For support visit <a href="https://gtranslate.io/forum/">GTranslate Forum</a>.
-Version: 2.0.18
+Version: 2.0.19
 Author: Edvard Ananyan
 Author URI: https://gtranslate.io
 
@@ -996,6 +996,9 @@ foreach($alt_flags as $flag)
         table.form-table .dashicons-rss {       color: #FF6600;     }
         table.form-table .dashicons-admin-site,     table.form-table .dashicons-admin-generic {     color: #666;        }
         </style>
+
+        <!-- Live Chat for GTranslate -->
+        <script>var _glc =_glc || [];_glc.push('all_ag9zfmNsaWNrZGVza2NoYXRyDgsSBXVzZXJzGM3hxwQM');var glcpath = (('https:' == document.location.protocol) ? 'https://my.clickdesk.com/clickdesk-ui/browser/' : 'http://my.clickdesk.com/clickdesk-ui/browser/');var glcp = (('https:' == document.location.protocol) ? 'https://' : 'http://');var glcspt = document.createElement('script'); glcspt.type = 'text/javascript'; glcspt.async = true; glcspt.src = glcpath + 'livechat-new.js';var s = document.getElementsByTagName('script')[0];s.parentNode.insertBefore(glcspt, s);</script>
         <?php
     }
 
@@ -1241,13 +1244,24 @@ class GTranslate_Notices {
 	}
 
     public function gt_admin_notices() {
+	    $one_week_support = esc_url(add_query_arg(array($this->prefix . '_admin_notice_ignore' => 'one_week_support')));
+
+        $notices['one_week_support'] = array(
+          'title' => 'Hey! How is it going?',
+	      'msg' => 'Thank you for using GTranslate! We hope that you have found everything you need, but if you have any questions you can use our Live Chat or Forum:',
+	      'link' => '<li><span class="dashicons dashicons-admin-comments"></span><a target="_blank" href="https://gtranslate.io/#contact">Get help</a></li>' .
+	                '<li><span class="dashicons dashicons-format-video"></span><a target="_blank" href="https://gtranslate.io/videos">Check videos</a></li>' .
+	                '<li><span class="dashicons dashicons-dismiss"></span><a href="' . $one_week_support . '">Never show again</a></li>',
+	      'int' => 1
+	    );
+
 	  	$two_week_review_ignore = esc_url(add_query_arg(array($this->prefix . '_admin_notice_ignore' => 'two_week_review')));
 	    $two_week_review_temp = esc_url(add_query_arg(array($this->prefix . '_admin_notice_temp_ignore' => 'two_week_review', 'gt_int' => 14)));
 
 	    $notices['two_week_review'] = array(
-	        'title' => 'Leave a review?',
-	        'msg' => 'We hope you have enjoyed using GTranslate! Would you consider leaving us a review on WordPress.org?',
-	        'link' => '<li><span class="dashicons dashicons-external"></span><a href="https://wordpress.org/support/view/plugin-reviews/gtranslate?filter=5" target="_blank">Sure! I would love to!</a></li>' .
+	        'title' => 'Please Leave a Review',
+	        'msg' => "We hope you have enjoyed using GTranslate! Would you mind taking a few minutes to write a review on WordPress.org? <br>Just writing a simple <b>'thank you'</b> will make us happy!",
+	        'link' => '<li><span class="dashicons dashicons-external"></span><a href="https://wordpress.org/support/plugin/gtranslate/reviews/?filter=5" target="_blank">Sure! I would love to!</a></li>' .
 	                  '<li><span class="dashicons dashicons-smiley"></span><a href="' . $two_week_review_ignore . '">I have already left a review</a></li>' .
 	                  '<li><span class="dashicons dashicons-calendar-alt"></span><a href="' . $two_week_review_temp . '">Maybe later</a></li>' .
 	                  '<li><span class="dashicons dashicons-dismiss"></span><a href="' . $two_week_review_ignore . '">Never show again</a></li>',

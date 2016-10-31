@@ -4,7 +4,7 @@ Author: Edvard Ananyan
 Tags: translation proxy, localization, translate, translation, localization, google translate, language, multilingual, multilanguage, bilingual, tradurre, traducir, traduire, traduzione, ubersetzung, mehrsprachig, oversette, oversatta, vertaling, vertaler, meertalig
 Requires at least: 2.8
 Tested up to: 4.6
-Stable tag: 2.0.18
+Stable tag: 2.0.19
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://gtranslate.io/?xyz=998#pricing
@@ -13,7 +13,7 @@ GTranslate - Google Translate for WordPress will make your website multilingual 
 
 == Description ==
 
-GTranslate plugin uses Google Translate automatic translation service to **translate your wordpress website** with Google power. With 103 available languages your site will be available to more than 99% of internet users. Our paid versions are **fully SEO compatible** which will **increase your international traffic and sales**.
+GTranslate plugin uses Google Translate automatic translation service to **translate wordpress** site with Google power. With 103 available languages your site will be available to more than 99% of internet users. Our paid versions are **fully SEO compatible** which will **increase your international traffic and sales**.
 
 GTranslate is a leading website translation services provider since 2008 and powers more than 500.000 websites worldwide.
 
@@ -33,9 +33,9 @@ Please check our [FAQ](https://gtranslate.io/?xyz=998#faq) to get quick answers.
 * Google language translator widget
 * Available styles Dropdown/Flags/Flags with dropdown/Nice dropdown with flags
 * Valid XHTML
-* You can manually correct translations (paid)
-* You can have sub-directory (example.com/**es**/) or sub-domain (**es.**example.com) URL structure (paid)
-* URL Translation is possible (example.com/about-us -> example.es/sobre-nosotros) (paid)
+* (paid) You can manually correct translations
+* (paid) You can have sub-directory (example.com/**es**/) or sub-domain (**es.**example.com) URL structure
+* (paid) URL Translation is possible (example.com/about-us -> example.es/sobre-nosotros)
 
 [Download GTranslate](https://gtranslate.io/?xyz=998#pricing)
 
@@ -47,6 +47,8 @@ https://www.youtube.com/watch?v=9mtC3LFBErY
 
 **Edit Translations Demo (paid)**
 https://www.youtube.com/watch?v=YwSy3VtQx3I
+
+Keywords: polylang, prisna, gts, localize, lingotek, smartling, qtranslate, loco translate, google website translator, translate wordpress, translate, transposh, glabol translator, machine translate, wp translate
 
 == Installation ==
 
@@ -394,6 +396,13 @@ You need to go to the language you want to edit, for instance, French: http://do
 3. Nice dropdown with flags (open)
 
 == Changelog ==
+
+= 2.0.19 =
+* Added support message
+* Added Live Chat on GTranslate options page
+* Plugin tags added: polylang, prisna, gts, localize, lingotek, smartling
+* Plugin tags added: qtranslate, loco translate, google website translator, translate wordpress
+* Plugin tags added: translate, transposh, glabol translator, machine translate, wp translate
 
 = 2.0.18 =
 * Alternative flags added: USA flag, Brazil flag, Mexico flag
