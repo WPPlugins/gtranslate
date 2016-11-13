@@ -1,10 +1,10 @@
 === Translate Wordpress with GTranslate ===
 Contributors: edo888
 Author: Edvard Ananyan
-Tags: translation proxy, localization, translate, translation, localization, google translate, language, multilingual, multilanguage, bilingual, tradurre, traducir, traduire, traduzione, ubersetzung, mehrsprachig, oversette, oversatta, vertaling, vertaler, meertalig
+Tags: translation proxy, localization, translate, translation, localization, google translate, language, multilingual, multilanguage, bilingual, tradurre, traducir, traduire, traduzione, ubersetzung, mehrsprachig, oversette, oversatta, vertaling, vertaler, meertalig, polylang, qtranslate, transposh
 Requires at least: 2.8
 Tested up to: 4.6
-Stable tag: 2.0.19
+Stable tag: 2.0.20
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://gtranslate.io/?xyz=998#pricing
@@ -33,6 +33,7 @@ Please check our [FAQ](https://gtranslate.io/?xyz=998#faq) to get quick answers.
 * Google language translator widget
 * Available styles Dropdown/Flags/Flags with dropdown/Nice dropdown with flags
 * Valid XHTML
+* Alternative for WPML, qtranslate, transposh and polylang
 * (paid) You can manually correct translations
 * (paid) You can have sub-directory (example.com/**es**/) or sub-domain (**es.**example.com) URL structure
 * (paid) URL Translation is possible (example.com/about-us -> example.es/sobre-nosotros)
@@ -48,7 +49,7 @@ https://www.youtube.com/watch?v=9mtC3LFBErY
 **Edit Translations Demo (paid)**
 https://www.youtube.com/watch?v=YwSy3VtQx3I
 
-Keywords: polylang, prisna, gts, localize, lingotek, smartling, qtranslate, loco translate, google website translator, translate wordpress, translate, transposh, glabol translator, machine translate, wp translate
+Keywords: polylang, prisna, gts, localize, lingotek, smartling, qtranslate, loco translate, google website translator, translate wordpress, translate, transposh, global translator, machine translate, wp translate
 
 == Installation ==
 
@@ -396,6 +397,9 @@ You need to go to the language you want to edit, for instance, French: http://do
 3. Nice dropdown with flags (open)
 
 == Changelog ==
+
+= 2.0.20 =
+* Fix for depreciated code: PLUGINDIR
 
 = 2.0.19 =
 * Added support message
