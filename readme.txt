@@ -3,13 +3,13 @@ Contributors: edo888
 Author: Edvard Ananyan
 Tags: translation proxy, localization, translate, translation, localization, google translate, language, multilingual, multilanguage, bilingual, tradurre, traducir, traduire, traduzione, ubersetzung, mehrsprachig, oversette, oversatta, vertaling, vertaler, meertalig, polylang, qtranslate, transposh
 Requires at least: 2.8
-Tested up to: 4.6
-Stable tag: 2.0.20
+Tested up to: 4.7
+Stable tag: 2.0.21
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://gtranslate.io/?xyz=998#pricing
 
-GTranslate - Google Translate for WordPress will make your website multilingual and available to more than 99% of internet users.
+Translate WordPress with Google Translate to make your website multilingual and available to more than 99% of internet users.
 
 == Description ==
 
@@ -17,7 +17,7 @@ GTranslate plugin uses Google Translate automatic translation service to **trans
 
 GTranslate is a leading website translation services provider since 2008 and powers more than 500.000 websites worldwide.
 
-Please use [GTranslate Support](https://gtranslate.io/?xyz=998#contact) for your questions and support requests! We have Live Chat, Helpdesk and Support Forum.
+Please use [GTranslate Support](https://wordpress.org/support/plugin/gtranslate) for your questions and support requests!
 
 Please check our [FAQ](https://gtranslate.io/?xyz=998#faq) to get quick answers.
 
@@ -323,7 +323,7 @@ Languages not yet supported by Google Translate, but in process.
 == Frequently Asked Questions ==
 
 = It doesn't work, what to do? =
-Please check [GTranslate Forum](https://gtranslate.io/forum/) and feel free to create a new topic if you cannot find answers.
+Please check [GTranslate Support Forum](https://wordpress.org/support/plugin/gtranslate) and feel free to create a new topic if you cannot find answers.
 
 = Can I exclude some parts from being translated? =
 Yes, you need to wrap the text you don't want to be translated with &lt;span class=&quot;notranslate&quot;&gt;&lt;/span&gt;.
@@ -397,6 +397,9 @@ You need to go to the language you want to edit, for instance, French: http://do
 3. Nice dropdown with flags (open)
 
 == Changelog ==
+
+= 2.0.21 =
+* New option to render in primary menu
 
 = 2.0.20 =
 * Fix for depreciated code: PLUGINDIR

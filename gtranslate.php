@@ -3,7 +3,7 @@
 Plugin Name: GTranslate
 Plugin URI: https://gtranslate.io/?xyz=998
 Description: Makes your website <strong>multilingual</strong> and available to the world using Google Translate. For support visit <a href="https://gtranslate.io/forum/">GTranslate Forum</a>.
-Version: 2.0.20
+Version: 2.0.21
 Author: Edvard Ananyan
 Author URI: https://gtranslate.io
 
@@ -40,6 +40,18 @@ if(is_admin()) {
 
     if(!defined('DOING_AJAX') or !DOING_AJAX)
         new GTranslate_Notices();
+}
+
+$data = get_option('GTranslate');
+GTranslate::load_defaults($data);
+
+if($data['show_in_primary_menu']) {
+    add_filter('wp_nav_menu_items', 'gtranslate_menu_item', 10, 2);
+    function gtranslate_menu_item($items, $args) {
+	    if($args->theme_location == 'primary')
+        	$items .= '<li style="position:relative;" class="menu-item menu-item-gtranslate"><div style="position:absolute;">'.GTranslate::get_widget_code(false).'</div></li>';
+        return $items;
+    }
 }
 
 class GTranslate extends WP_Widget {
@@ -177,6 +189,7 @@ function RefreshDoWidgetCode() {
     var pro_version = jQuery('#pro_version:checked').length > 0 ? true : false;
     var enterprise_version = jQuery('#enterprise_version:checked').length > 0 ? true : false;
     var new_window = jQuery('#new_window:checked').length > 0 ? true : false;
+    var show_in_primary_menu = jQuery('#show_in_primary_menu:checked').length > 0 ? true : false;
     var analytics = jQuery('#analytics:checked').length > 0 ? true : false;
 
     if(pro_version || enterprise_version) {
@@ -451,6 +464,7 @@ function ShowWidgetPreview(widget_preview) {
 jQuery('#pro_version').attr('checked', '$pro_version'.length > 0);
 jQuery('#enterprise_version').attr('checked', '$enterprise_version'.length > 0);
 jQuery('#new_window').attr('checked', '$new_window'.length > 0);
+jQuery('#show_in_primary_menu').attr('checked', '$show_in_primary_menu'.length > 0);
 jQuery('#analytics').attr('checked', '$analytics'.length > 0);
 jQuery('#load_jquery').attr('checked', '$load_jquery'.length > 0);
 jQuery('#add_new_line').attr('checked', '$add_new_line'.length > 0);
@@ -664,6 +678,10 @@ foreach($alt_flags as $flag)
                     <tr id="new_window_option" style="display:none;">
                         <td class="option_name">Open in new window:</td>
                         <td><input id="new_window" name="new_window" value="1" type="checkbox" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/></td>
+                    </tr>
+                    <tr>
+                        <td class="option_name">Show in primary menu:</td>
+                        <td><input id="show_in_primary_menu" name="show_in_primary_menu" value="1" type="checkbox"/></td>
                     </tr>
 
                     <!--tr>
@@ -1009,6 +1027,7 @@ foreach($alt_flags as $flag)
         $data['pro_version'] = isset($_POST['pro_version']) ? intval($_POST['pro_version']) : '';
         $data['enterprise_version'] = isset($_POST['enterprise_version']) ? intval($_POST['enterprise_version']) : '';
         $data['new_window'] = isset($_POST['new_window']) ? intval($_POST['new_window']) : '';
+        $data['show_in_primary_menu'] = isset($_POST['show_in_primary_menu']) ? intval($_POST['show_in_primary_menu']) : '';
         $data['analytics'] = isset($_POST['analytics']) ? intval($_POST['analytics']) : '';
         $data['load_jquery'] = isset($_POST['load_jquery']) ? intval($_POST['load_jquery']) : '';
         $data['add_new_line'] = isset($_POST['add_new_line']) ? intval($_POST['add_new_line']) : '';
@@ -1029,6 +1048,7 @@ foreach($alt_flags as $flag)
         $data['pro_version'] = isset($data['pro_version']) ? $data['pro_version'] : '';
         $data['enterprise_version'] = isset($data['enterprise_version']) ? $data['enterprise_version'] : '';
         $data['new_window'] = isset($data['new_window']) ? $data['new_window'] : '';
+        $data['show_in_primary_menu'] = isset($data['show_in_primary_menu']) ? $data['show_in_primary_menu'] : '';
         $data['analytics'] = isset($data['analytics']) ? $data['analytics'] : '';
         $data['load_jquery'] = isset($data['load_jquery']) ? $data['load_jquery'] : '1';
         $data['add_new_line'] = isset($data['add_new_line']) ? $data['add_new_line'] : '1';
